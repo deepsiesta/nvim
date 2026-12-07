@@ -47,9 +47,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     map("<leader>cS", function()
       Snacks.picker.lsp_workspace_symbols()
     end, "LSP Workspace Symbols")
-    map("<leader>th", function()
-      vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
-    end, "[T]oggle Inlay [H]ints")
+    Snacks.toggle.inlay_hints():map("<leader>th", { buffer = bufnr })
   end,
 })
 
@@ -85,13 +83,6 @@ return {
     lsp = function(plugin)
       vim.lsp.config(plugin.name, plugin.lsp or {})
       vim.lsp.enable(plugin.name)
-    end,
-  },
-  {
-    "fidget.nvim",
-    event = "LspAttach",
-    after = function()
-      require("fidget").setup({})
     end,
   },
   {

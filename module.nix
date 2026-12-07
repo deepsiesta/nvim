@@ -1,5 +1,6 @@
 {
   wlib,
+  lib,
   pkgs,
   ...
 }: {
@@ -49,7 +50,6 @@
         vimtex
 
         # LSP & Formatting
-        fidget-nvim
         typescript-tools-nvim
         lazydev-nvim
         luvit-meta
@@ -58,52 +58,55 @@
     };
   };
 
-  runtimePkgs = with pkgs; [
-    # Clipboard & core deps
-    wl-clipboard
-    fd
-    ripgrep
-    git
-    lazygit
-    jq
+  runtimePkgs = with pkgs;
+    [
+      # Clipboard & core deps
+      fd
+      ripgrep
+      git
+      lazygit
+      jq
 
-    # Nix
-    nixd
-    alejandra
+      # Nix
+      nixd
+      alejandra
 
-    # Lua
-    lua-language-server
-    stylua
+      # Lua
+      lua-language-server
+      stylua
 
-    # Rust
-    cargo
-    rustc
-    rust-analyzer
-    rustfmt
+      # Rust
+      cargo
+      rustc
+      rust-analyzer
+      rustfmt
 
-    # Python
-    ty
-    ruff
+      # Python
+      ty
+      ruff
 
-    # JS/TS & Web
-    nodejs
-    typescript
-    vscode-langservers-extracted
-    tailwindcss-language-server
-    prettierd
+      # JS/TS & Web
+      nodejs
+      typescript
+      vscode-langservers-extracted
+      tailwindcss-language-server
+      prettierd
 
-    # Nushell
-    nushell
+      # Nushell
+      nushell
 
-    # Markdown
-    markdownlint-cli
-    python3Packages.pylatexenc
+      # Markdown
+      markdownlint-cli
+      python3Packages.pylatexenc
 
-    # LaTeX
-    pstree
-    xdotool
-    texliveSmall
-    texlivePackages.latexmk
-    texlivePackages.latexindent
-  ];
+      # LaTeX
+      texliveSmall
+      texlivePackages.latexmk
+      texlivePackages.latexindent
+    ]
+    ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+      wl-clipboard
+      pstree
+      xdotool
+    ];
 }

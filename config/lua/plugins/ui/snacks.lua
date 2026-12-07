@@ -177,21 +177,17 @@ map("n", "<leader>Z", function()
 end, { desc = "Toggle Zoom" })
 
 -- Toggles
-map("n", "<leader>ub", function()
-  Snacks.toggle.background():toggle()
-end, { desc = "Toggle Background" })
-map("n", "<leader>uf", function()
-  Snacks.toggle.format():toggle()
-end, { desc = "Toggle Auto Format" })
-map("n", "<leader>ul", function()
-  Snacks.toggle.line_number():toggle()
-end, { desc = "Toggle Line Numbers" })
-map("n", "<leader>ui", function()
-  Snacks.toggle.indent():toggle()
-end, { desc = "Toggle Indent Guides" })
-map("n", "<leader>us", function()
-  Snacks.toggle.scroll():toggle()
-end, { desc = "Toggle Smooth Scroll" })
-map("n", "<leader>uw", function()
-  Snacks.toggle.wrap():toggle()
-end, { desc = "Toggle Wrap" })
+Snacks.toggle.option("background", { off = "light", on = "dark", name = "Dark Background" }):map("<leader>ub")
+Snacks.toggle({
+  name = "Auto Format",
+  get = function()
+    return vim.g.autoformat ~= false
+  end,
+  set = function(state)
+    vim.g.autoformat = state
+  end,
+}):map("<leader>uf")
+Snacks.toggle.line_number():map("<leader>ul")
+Snacks.toggle.indent():map("<leader>ui")
+Snacks.toggle.scroll():map("<leader>us")
+Snacks.toggle.option("wrap", { name = "Wrap" }):map("<leader>uw")

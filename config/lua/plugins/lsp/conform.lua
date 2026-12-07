@@ -14,10 +14,15 @@ return {
   },
   after = function()
     require("conform").setup({
-      format_on_save = {
-        lsp_format = "never",
-        timeout_ms = 1000,
-      },
+      format_on_save = function()
+        if vim.g.autoformat == false then
+          return
+        end
+        return {
+          lsp_format = "never",
+          timeout_ms = 1000,
+        }
+      end,
       notify_on_error = false,
       formatters_by_ft = {
         lua = { "stylua" },
