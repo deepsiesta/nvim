@@ -23,6 +23,7 @@
       lualine-nvim
       nvim-treesitter.withAllGrammars
       vim-sleuth
+      nvim-lspconfig
     ];
 
     lazy = {
@@ -48,7 +49,6 @@
         vimtex
 
         # LSP & Formatting
-        nvim-lspconfig
         fidget-nvim
         typescript-tools-nvim
         lazydev-nvim
