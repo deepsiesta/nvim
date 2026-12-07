@@ -11,15 +11,13 @@ require("snacks").setup({
     sections = {
       { section = "header" },
       {
-        icon = " ",
-        title = "Keymaps",
         section = "keys",
         indent = 2,
         padding = 1,
       },
     },
     preset = {
-      header = read_text("logo.txt") .. "\n\n" .. read_text("title.txt"),
+      header = read_text("assets/logo.txt") .. "\n\n" .. read_text("assets/title.txt"),
       keys = {
         {
           icon = " ",
