@@ -56,6 +56,7 @@ require("snacks").setup({
   rename = { enabled = true },
   scope = { enabled = true },
   scratch = { enabled = true },
+  scroll = { enabled = false },
   statuscolumn = { enabled = true },
   terminal = { enabled = true },
   toggle = { enabled = true },
@@ -160,24 +161,30 @@ end, { desc = "Explorer" })
 map("n", "<leader>n", function()
   Snacks.notifier.show_history()
 end, { desc = "Notification History" })
+map("n", "<leader>N", function()
+  Snacks.notifier.hide()
+end, { desc = "Dismiss All Notifications" })
 map("n", "<leader>bd", function()
   Snacks.bufdelete()
 end, { desc = "Delete Buffer" })
 map("n", "<leader>cR", function()
   Snacks.rename.rename_file()
 end, { desc = "Rename File" })
-map("n", "<leader>un", function()
-  Snacks.notifier.hide()
-end, { desc = "Dismiss All Notifications" })
 map("n", "<leader>z", function()
   Snacks.zen()
 end, { desc = "Toggle Zen Mode" })
 map("n", "<leader>Z", function()
   Snacks.zen.zoom()
 end, { desc = "Toggle Zoom" })
+map({ "n", "t" }, "<C-/>", function()
+  Snacks.terminal()
+end, { desc = "Toggle Terminal" })
+map({ "n", "t" }, "<C-_>", function()
+  Snacks.terminal()
+end, { desc = "Toggle Terminal" })
 
 -- Toggles
-Snacks.toggle.option("background", { off = "light", on = "dark", name = "Dark Background" }):map("<leader>ub")
+Snacks.toggle.option("background", { off = "light", on = "dark", name = "Dark Background" }):map("<leader>tB")
 Snacks.toggle({
   name = "Auto Format",
   get = function()
@@ -186,8 +193,8 @@ Snacks.toggle({
   set = function(state)
     vim.g.autoformat = state
   end,
-}):map("<leader>uf")
-Snacks.toggle.line_number():map("<leader>ul")
-Snacks.toggle.indent():map("<leader>ui")
-Snacks.toggle.scroll():map("<leader>us")
-Snacks.toggle.option("wrap", { name = "Wrap" }):map("<leader>uw")
+}):map("<leader>tf")
+Snacks.toggle.line_number():map("<leader>tl")
+Snacks.toggle.indent():map("<leader>ti")
+Snacks.toggle.scroll():map("<leader>ts")
+Snacks.toggle.option("wrap", { name = "Wrap" }):map("<leader>tw")

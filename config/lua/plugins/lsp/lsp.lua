@@ -1,5 +1,6 @@
 vim.diagnostic.config({
   virtual_text = true,
+  jump = { float = true },
 })
 
 vim.lsp.inlay_hint.enable(true)
@@ -15,16 +16,9 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end
 
     map("<leader>cd", vim.diagnostic.open_float, "Open floating diagnostic message")
-    map("]d", function()
-      vim.diagnostic.jump({ count = 1, float = true })
-    end, "Next diagnostic")
-    map("[d", function()
-      vim.diagnostic.jump({ count = -1, float = true })
-    end, "Previous diagnostic")
 
     map("<leader>ca", vim.lsp.buf.code_action, "Code action")
     map("<leader>cr", vim.lsp.buf.rename, "Rename")
-    map("K", vim.lsp.buf.hover, "Hover documentation")
     map("gD", vim.lsp.buf.declaration, "Goto declaration")
     map("gK", vim.lsp.buf.signature_help, "Signature help")
 

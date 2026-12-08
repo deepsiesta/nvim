@@ -2,7 +2,9 @@ vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 vim.g.have_nerd_font = true
 
-vim.opt.clipboard = "unnamedplus"
+vim.schedule(function()
+  vim.opt.clipboard = "unnamedplus"
+end)
 
 vim.opt.number = true
 vim.opt.relativenumber = true
@@ -38,6 +40,4 @@ vim.opt.listchars = {
 vim.opt.inccommand = "split"
 vim.opt.cursorline = true
 vim.opt.scrolloff = 10
-vim.opt.hlsearch = true
 vim.opt.conceallevel = 0
-vim.opt.termguicolors = true

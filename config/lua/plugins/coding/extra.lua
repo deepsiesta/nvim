@@ -6,6 +6,17 @@ return {
   {
     "todo-comments.nvim",
     event = { "BufReadPost", "BufNewFile" },
+    keys = {
+      {
+        "<leader>st",
+        function()
+          vim.schedule(function()
+            Snacks.picker.todo_comments()
+          end)
+        end,
+        desc = "[S]earch [T]odos",
+      },
+    },
     after = function()
       require("todo-comments").setup({
         signs = true,
