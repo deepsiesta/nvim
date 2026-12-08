@@ -54,6 +54,7 @@ return {
     "lazydev.nvim",
     ft = "lua",
     cmd = "LazyDev",
+    on_require = { "lazydev" },
     after = function()
       local lib_dir = vim.api.nvim_get_runtime_file("library", false)[1]
       require("lazydev").setup({
